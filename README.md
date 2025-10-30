@@ -1,73 +1,98 @@
-# React + TypeScript + Vite
+# 🗂️ TaskFlow - React Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This is the modern, responsive frontend for the [TaskFlow Spring Boot API](https://github.com/anis-mansuri-07/TaskFlow). It's a full-stack task management application built with a "classic standard" dark-mode UI, designed to be fast, interactive, and professional.
 
-Currently, two official plugins are available:
+This project was built from scratch using React (Vite), TypeScript, and Tailwind CSS.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## React Compiler
+## 🚀 Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Modern Dark Theme:** A professional, productivity-focused dark-mode UI.
+- **Full CRUD Functionality:** Create, read, update, and delete both **Task Lists** and individual **Tasks**.
+- **Modal-Driven UI:** All forms (Create/Update) and confirmations (Delete) are handled in stylish, non-disruptive modals.
+- **Interactive Components:** Includes real-time progress bars, styled form validation, and custom confirmation dialogs.
+- **Task Details:** Click any task to view its description, priority, and due date in a popup.
+- **Responsive Design:** A clean, card-based layout that works on desktop and mobile.
+- **Typed Codebase:** Fully built with TypeScript for better developer experience and code safety.
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 💻 Tech Stack
+
+- **Framework:** React 18
+- **Build Tool:** Vite
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS
+- **API Client:** Axios
+- **Routing:** React Router DOM
+
+---
+### Frontend (taskflow-frontend)
+
+```
+taskflow-frontend/
+┣ src/
+┃ ┣ api/             → Axios API client setup
+┃ ┣ components/      → Reusable React components (Modal, Button, Forms...)
+┃ ┣ pages/           → Main page components (HomePage, TaskListDetailsPage)
+┃ ┣ services/        → API service functions (taskService, taskListService)
+┃ ┣ types/           → TypeScript type definitions
+┃ ┣ App.tsx          → Main app router
+┃ ┣ main.tsx         → React entry point
+┃ ┗ index.css        → Tailwind CSS global styles
+┣ tailwind.config.js → Tailwind configuration
+┗ vite.config.ts     → Vite configuration (with proxy)
+```
+---
+
+## ⚙️ Project Setup and Installation
+
+To run this project, you need to have **both** the frontend (this project) and the [TaskFlow Backend](https://github.com/anis-mansuri-07/TaskFlow) running.
+
+### 1. Backend Setup (Run this first!)
+
+1.  Clone and run the Spring Boot API from [its repository](https://github.com/anis-mansuri-07/TaskFlow).
+2.  Ensure the backend is running on `http://localhost:8080`.
+
+### 2. Frontend Setup (This project)
+
+1.  **Clone this repository:**
+
+    ```bash
+    git clone https://github.com/anis-mansuri-07/TaskFlow-FrontEnd.git
+    cd taskflow-frontend
+    ```
+
+2.  **Install dependencies:**
+
+    ```bash
+    npm install
+    ```
+
+3.  **Run the development server:**
+
+    ```bash
+    npm run dev
+    ```
+
+4.  **Open the app:**
+    Your browser should automatically open to **http://localhost:5173**.
+
+---
+
+## ❗ Important: Backend Connection
+
+This frontend is configured with a proxy in the `vite.config.ts` file.
 
 ```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+// vite.config.ts
+proxy: {
+  '/api': {
+    target: 'http://localhost:8080', // Proxy requests to the Spring Boot API
+    changeOrigin: true,
+  }
+}
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+This means the **Spring Boot backend MUST be running on `http://localhost:8080`** for the frontend to successfully make API calls.
